@@ -34,6 +34,8 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
             field_name="downloads", lookup_expr="range")
         has_bookshelf = django_filters.CharFilter(
             field_name="bookshelves__name", lookup_expr="exact")
+        has_subject = django_filters.CharFilter(
+            field_name="subjects__name", lookup_expr="icontains")
         has_resource_type = django_filters.CharFilter(
             field_name="resources__type", lookup_expr="exact")
         has_agent_type = django_filters.CharFilter(
